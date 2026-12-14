@@ -13,15 +13,89 @@ An asynchronous Python client for the community-documented local Fire TV remote 
 
 The protocol is community-documented and may change with device firmware. Volume behavior, sleep, and wake can vary by device and network. The client verifies TLS by default; configure a narrowly scoped SSL context if a device requires a self-signed certificate. Do not disable TLS verification globally.
 
-## Install for development
+## Development environments
 
-From a checkout of this repository:
+The package requires Python 3.8 or newer. The examples below use Python 3.12. Each workflow installs the project and its test dependencies into an isolated environment.
+
+### `venv` and pip
+
+From the repository root:
 
 ```shell
+python3.12 -m venv .venv
+source .venv/bin/activate
+# Windows PowerShell: py -3.12 -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 python -m pip install -e ".[test]"
 ```
 
-The package requires Python 3.8 or newer.
+### uv
+
+The checked-in [`pylock.toml`](pylock.toml) pins runtime and test dependencies for a reproducible install.
+
+```shell
+uv venv --python 3.12
+source .venv/bin/activate
+uv pip sync --preview-features pylock pylock.toml
+uv pip install --no-deps -e .
+```
+
+Regenerate the universal lock after changing dependencies with:
+
+```shell
+uv pip compile --universal --python-version 3.8 --extra test --generate-hashes --no-header --format pylock.toml -o pylock.toml pyproject.toml
+```
+
+`pylock.toml` pins dependencies with sha256 hashes and they all resolve to prebuilt wheels, so
+`uv pip sync` installs no third-party source distribution; the editable `-e .` step builds only
+this package's own declarative configuration. The containerized check marks SonarQube's security
+hotspot on the `uv pip sync` line as reviewed for these reasons (see
+[`containers/run-manager-tests.sh`](containers/run-manager-tests.sh)).
+
+### Poetry
+
+```shell
+poetry env use 3.12
+poetry install --extras test
+```
+
+`poetry install` builds this package from source using its `setuptools.build_meta` backend
+(see `[build-system]` in [`pyproject.toml`](pyproject.toml)). The build is fully declarative —
+there is no `setup.py` — so no custom setup scripts run, and the only code executed is this
+repository's own build configuration. Runtime and test dependencies (aiohttp, pytest, and
+friends) all publish prebuilt wheels, so no third-party setup scripts are executed either.
+The containerized check marks SonarQube's security hotspot on the `poetry install` line as
+reviewed for these reasons (see [`containers/run-manager-tests.sh`](containers/run-manager-tests.sh)).
+
+### Conda or Mamba
+
+```shell
+conda create --name grimblewyre-firetv python=3.12 pip
+conda activate grimblewyre-firetv
+python -m pip install -e ".[test]"
+```
+
+Use `mamba` in place of `conda` for environment creation if preferred.
+
+### Containerized manager checks with Podman
+
+Podman lets you try each manager without installing it on the host. From the repository root, build the selected manager image:
+
+```shell
+podman build -f containers/Containerfile --target pip -t grimblewyre-firetv-test:pip .
+podman build -f containers/Containerfile --target uv -t grimblewyre-firetv-test:uv .
+podman build -f containers/Containerfile --target poetry -t grimblewyre-firetv-test:poetry .
+podman build -f containers/Containerfile --target conda -t grimblewyre-firetv-test:conda .
+```
+
+Run one image at a time; it copies the checkout into the container, creates the manager's environment, installs the package and test extra, starts the local mock device, and runs pytest. Each image runs as a non-root user, so the read-only bind mount only needs to be world-readable:
+
+```shell
+podman run --rm --volume "$PWD:/workspace:ro,Z" grimblewyre-firetv-test:uv
+```
+
+Replace `uv` with `pip`, `poetry`, or `conda` to select another image. Omit `,Z` if SELinux relabeling is not needed on your platform. See [containers/README.md](containers/README.md) for details.
 
 ## Usage
 
@@ -37,16 +111,16 @@ async def send_home():
 
 ## Tests
 
-In one terminal, start the local mock device:
+For a manually managed environment, start the local mock device in one terminal:
 
 ```shell
 python tests/mock_firetv_simple.py
 ```
 
-Then, from the repository root in another terminal, run:
+Then, from the repository root in another terminal using the same environment, run:
 
 ```shell
-python -m pytest --rootdir=tests --import-mode=importlib tests
+python -m pytest
 ```
 
 The current integration-style tests use the mock HTTPS endpoint on `127.0.0.1:18080` and mock DIAL endpoint on `127.0.0.1:8009`.
