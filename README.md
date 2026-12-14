@@ -32,10 +32,19 @@ python -m pip install -e ".[test]"
 
 ### uv
 
+The checked-in [`pylock.toml`](pylock.toml) pins runtime and test dependencies for a reproducible install.
+
 ```shell
 uv venv --python 3.12
 source .venv/bin/activate
-uv pip install -e ".[test]"
+uv pip sync --preview-features pylock pylock.toml
+uv pip install --no-deps -e .
+```
+
+Regenerate the universal lock after changing dependencies with:
+
+```shell
+uv pip compile --universal --python-version 3.8 --extra test --generate-hashes --no-header --format pylock.toml -o pylock.toml pyproject.toml
 ```
 
 ### Poetry

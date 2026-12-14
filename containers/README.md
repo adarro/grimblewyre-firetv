@@ -1,6 +1,6 @@
 # Podman test environments
 
-These local-only images provide separate Python 3.12 test environments for pip/venv, uv, Poetry, and Conda. They are intended to validate this package's install and test instructions without installing several environment managers on the host. Images are built from the project checkout and are not published.
+These local-only images provide separate Python 3.12 test environments for pip/venv, uv, Poetry, and Conda. They are intended to validate this package's install and test instructions without installing several environment managers on the host. The uv target installs pinned runtime and test dependencies from `pylock.toml`; the other targets validate installation from project metadata. Images are built from the project checkout and are not published.
 
 From the repository root, build one or more targets:
 
@@ -11,7 +11,7 @@ podman build -f containers/Containerfile --target poetry -t grimblewyre-firetv-t
 podman build -f containers/Containerfile --target conda -t grimblewyre-firetv-test:conda .
 ```
 
-Each image run copies the project into a temporary directory in the container, creates an isolated environment, installs the package with its test extra, starts the mock Fire TV, and runs the test suite. The bind mount is read-only, so package-manager files such as a Poetry lock file do not modify the checkout.
+Each image run copies the project into a temporary directory in the container, creates an isolated environment, installs the package with its test extra, starts the mock Fire TV, and runs the test suite. The bind mount is read-only, so package-manager files do not modify the checkout.
 
 ```shell
 podman run --rm --volume "$PWD:/workspace:ro,Z" grimblewyre-firetv-test:uv

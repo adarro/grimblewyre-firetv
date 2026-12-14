@@ -5,7 +5,7 @@ WORKTREE=/tmp/grimblewyre-firetv
 ENV_PREFIX=/tmp/grimblewyre-firetv-env
 
 mkdir -p "$WORKTREE"
-cp -a /workspace/pyproject.toml /workspace/README.md /workspace/LICENSE "$WORKTREE/"
+cp -a /workspace/pyproject.toml /workspace/pylock.toml /workspace/README.md /workspace/LICENSE "$WORKTREE/"
 cp -a /workspace/src /workspace/tests "$WORKTREE/"
 cd "$WORKTREE"
 
@@ -18,7 +18,8 @@ case "$ENV_MANAGER" in
     uv)
         uv venv "$ENV_PREFIX" --python 3.12
         PYTHON="$ENV_PREFIX/bin/python"
-        uv pip install --python "$PYTHON" -e ".[test]"
+        uv pip sync --preview-features pylock --python "$PYTHON" pylock.toml
+        uv pip install --python "$PYTHON" --no-deps -e .
         ;;
     poetry)
         export POETRY_VIRTUALENVS_PATH=/tmp/poetry-venvs
