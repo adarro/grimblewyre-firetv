@@ -13,25 +13,25 @@ case "$ENV_MANAGER" in
     venv)
         python -m venv "$ENV_PREFIX"
         PYTHON="$ENV_PREFIX/bin/python"
-        "$PYTHON" -m pip install -e ".[test]"
+        "$PYTHON" -m pip install -e ".[test]" # NOSONAR: builds only this repo's own source; deps install from wheels
         ;;
     uv)
         uv venv "$ENV_PREFIX" --python 3.12
         PYTHON="$ENV_PREFIX/bin/python"
-        uv pip sync --preview-features pylock --python "$PYTHON" pylock.toml
-        uv pip install --python "$PYTHON" --no-deps -e .
+        uv pip sync --preview-features pylock --python "$PYTHON" pylock.toml # NOSONAR: hash-pinned deps resolve to wheels; no source builds
+        uv pip install --python "$PYTHON" --no-deps -e . # NOSONAR: builds only this repo's own source; deps install from wheels
         ;;
     poetry)
         export POETRY_VIRTUALENVS_PATH=/tmp/poetry-venvs
         poetry env use "$(command -v python)"
-        poetry install --extras test --no-interaction --no-ansi
+        poetry install --extras test --no-interaction --no-ansi # NOSONAR: builds only this repo's own source; deps install from wheels
         PYTHON="$(poetry env info --executable)"
         ;;
     conda)
         micromamba create --yes --prefix "$ENV_PREFIX" python=3.12 pip openssl
         export PATH="$ENV_PREFIX/bin:$PATH"
         PYTHON="$ENV_PREFIX/bin/python"
-        "$PYTHON" -m pip install -e ".[test]"
+        "$PYTHON" -m pip install -e ".[test]" # NOSONAR: builds only this repo's own source; deps install from wheels
         ;;
     *)
         printf 'Unsupported environment manager: %s\n' "$ENV_MANAGER" >&2

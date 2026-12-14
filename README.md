@@ -47,12 +47,26 @@ Regenerate the universal lock after changing dependencies with:
 uv pip compile --universal --python-version 3.8 --extra test --generate-hashes --no-header --format pylock.toml -o pylock.toml pyproject.toml
 ```
 
+`pylock.toml` pins dependencies with sha256 hashes and they all resolve to prebuilt wheels, so
+`uv pip sync` installs no third-party source distribution; the editable `-e .` step builds only
+this package's own declarative configuration. The containerized check marks SonarQube's security
+hotspot on the `uv pip sync` line as reviewed for these reasons (see
+[`containers/run-manager-tests.sh`](containers/run-manager-tests.sh)).
+
 ### Poetry
 
 ```shell
 poetry env use 3.12
 poetry install --extras test
 ```
+
+`poetry install` builds this package from source using its `setuptools.build_meta` backend
+(see `[build-system]` in [`pyproject.toml`](pyproject.toml)). The build is fully declarative —
+there is no `setup.py` — so no custom setup scripts run, and the only code executed is this
+repository's own build configuration. Runtime and test dependencies (aiohttp, pytest, and
+friends) all publish prebuilt wheels, so no third-party setup scripts are executed either.
+The containerized check marks SonarQube's security hotspot on the `poetry install` line as
+reviewed for these reasons (see [`containers/run-manager-tests.sh`](containers/run-manager-tests.sh)).
 
 ### Conda or Mamba
 
@@ -75,7 +89,7 @@ podman build -f containers/Containerfile --target poetry -t grimblewyre-firetv-t
 podman build -f containers/Containerfile --target conda -t grimblewyre-firetv-test:conda .
 ```
 
-Run one image at a time; it copies the checkout into the container, creates the manager's environment, installs the package and test extra, starts the local mock device, and runs pytest:
+Run one image at a time; it copies the checkout into the container, creates the manager's environment, installs the package and test extra, starts the local mock device, and runs pytest. Each image runs as a non-root user, so the read-only bind mount only needs to be world-readable:
 
 ```shell
 podman run --rm --volume "$PWD:/workspace:ro,Z" grimblewyre-firetv-test:uv
