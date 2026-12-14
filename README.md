@@ -13,15 +13,66 @@ An asynchronous Python client for the community-documented local Fire TV remote 
 
 The protocol is community-documented and may change with device firmware. Volume behavior, sleep, and wake can vary by device and network. The client verifies TLS by default; configure a narrowly scoped SSL context if a device requires a self-signed certificate. Do not disable TLS verification globally.
 
-## Install for development
+## Development environments
 
-From a checkout of this repository:
+The package requires Python 3.8 or newer. The examples below use Python 3.12. Each workflow installs the project and its test dependencies into an isolated environment.
+
+### `venv` and pip
+
+From the repository root:
 
 ```shell
+python3.12 -m venv .venv
+source .venv/bin/activate
+# Windows PowerShell: py -3.12 -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 python -m pip install -e ".[test]"
 ```
 
-The package requires Python 3.8 or newer.
+### uv
+
+```shell
+uv venv --python 3.12
+source .venv/bin/activate
+uv pip install -e ".[test]"
+```
+
+### Poetry
+
+```shell
+poetry env use 3.12
+poetry install --extras test
+```
+
+### Conda or Mamba
+
+```shell
+conda create --name grimblewyre-firetv python=3.12 pip
+conda activate grimblewyre-firetv
+python -m pip install -e ".[test]"
+```
+
+Use `mamba` in place of `conda` for environment creation if preferred.
+
+### Containerized manager checks with Podman
+
+Podman lets you try each manager without installing it on the host. From the repository root, build the selected manager image:
+
+```shell
+podman build -f containers/Containerfile --target pip -t grimblewyre-firetv-test:pip .
+podman build -f containers/Containerfile --target uv -t grimblewyre-firetv-test:uv .
+podman build -f containers/Containerfile --target poetry -t grimblewyre-firetv-test:poetry .
+podman build -f containers/Containerfile --target conda -t grimblewyre-firetv-test:conda .
+```
+
+Run one image at a time; it copies the checkout into the container, creates the manager's environment, installs the package and test extra, starts the local mock device, and runs pytest:
+
+```shell
+podman run --rm --volume "$PWD:/workspace:ro,Z" grimblewyre-firetv-test:uv
+```
+
+Replace `uv` with `pip`, `poetry`, or `conda` to select another image. Omit `,Z` if SELinux relabeling is not needed on your platform. See [containers/README.md](containers/README.md) for details.
 
 ## Usage
 
@@ -37,16 +88,16 @@ async def send_home():
 
 ## Tests
 
-In one terminal, start the local mock device:
+For a manually managed environment, start the local mock device in one terminal:
 
 ```shell
 python tests/mock_firetv_simple.py
 ```
 
-Then, from the repository root in another terminal, run:
+Then, from the repository root in another terminal using the same environment, run:
 
 ```shell
-python -m pytest --rootdir=tests --import-mode=importlib tests
+python -m pytest
 ```
 
 The current integration-style tests use the mock HTTPS endpoint on `127.0.0.1:18080` and mock DIAL endpoint on `127.0.0.1:8009`.
