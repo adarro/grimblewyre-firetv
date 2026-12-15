@@ -78,24 +78,43 @@ python -m pip install -e ".[test]"
 
 Use `mamba` in place of `conda` for environment creation if preferred.
 
-### Containerized manager checks with Podman
+### Containerized manager checks with Podman or Docker
 
-Podman lets you try each manager without installing it on the host. From the repository root, build the selected manager image:
+Both engines can try each manager without installing it on the host, using the same [`containers/Containerfile`](containers/Containerfile) and the same flags. From the repository root, build the selected manager image:
 
 ```shell
+# Podman
 podman build -f containers/Containerfile --target pip -t grimblewyre-firetv-test:pip .
 podman build -f containers/Containerfile --target uv -t grimblewyre-firetv-test:uv .
 podman build -f containers/Containerfile --target poetry -t grimblewyre-firetv-test:poetry .
 podman build -f containers/Containerfile --target conda -t grimblewyre-firetv-test:conda .
+
+# Docker
+docker build -f containers/Containerfile --target pip -t grimblewyre-firetv-test:pip .
+docker build -f containers/Containerfile --target uv -t grimblewyre-firetv-test:uv .
+docker build -f containers/Containerfile --target poetry -t grimblewyre-firetv-test:poetry .
+docker build -f containers/Containerfile --target conda -t grimblewyre-firetv-test:conda .
 ```
 
 Run one image at a time; it copies the checkout into the container, creates the manager's environment, installs the package and test extra, starts the local mock device, and runs pytest. Each image runs as a non-root user, so the read-only bind mount only needs to be world-readable:
 
 ```shell
+# Podman
 podman run --rm --volume "$PWD:/workspace:ro,Z" grimblewyre-firetv-test:uv
+
+# Docker
+docker run --rm --volume "$PWD:/workspace:ro,Z" grimblewyre-firetv-test:uv
 ```
 
-Replace `uv` with `pip`, `poetry`, or `conda` to select another image. Omit `,Z` if SELinux relabeling is not needed on your platform. See [containers/README.md](containers/README.md) for details.
+Replace `uv` with `pip`, `poetry`, or `conda` to select another image. Omit `,Z` if SELinux relabeling is not needed on your platform (both engines accept it). A few Docker-specific notes:
+
+- Docker needs a running daemon; on Linux your user must be in the `docker` group or prefix the commands with `sudo`.
+- The `-f containers/Containerfile` argument is required because the build file is not named `Dockerfile`.
+- Docker's default builder (BuildKit) builds only the stages your `--target` depends on. The legacy builder (`DOCKER_BUILDKIT=0`) builds every preceding stage, so `--target conda` would also build `pip`, `uv`, and `poetry`.
+- On Docker Desktop, bind mounts attach to the daemon's VM, so the repository path must be shared under Settings → Resources → File Sharing. On Windows PowerShell use `--volume "${PWD}:/workspace:ro"`, and in `cmd` use `%cd%`.
+- A root [`.dockerignore`](.dockerignore) keeps the Docker build context small; Podman honors it as well.
+
+See [containers/README.md](containers/README.md) for details, and issue [#6](https://github.com/adarro/grimblewyre-firetv/issues/6) for the outstanding Docker validation run.
 
 ## Usage
 

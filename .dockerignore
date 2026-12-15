@@ -1,0 +1,10 @@
+# Version control and editor state (not needed inside test images)
+.git
+.vscode
+.clinerules
+
+# Local Python environments and caches — each image builds its own
+.venv
+.pytest_cache
+**/__pycache__/
+**/*.egg-info/
