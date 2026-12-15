@@ -9,6 +9,7 @@ USER_AGENT = "okhttp/4.10.0"
 # Default ports
 FIRETV_PORT = 8080  # HTTPS remote API port
 DIAL_PORT = 8009  # HTTP DIAL wake port
+DIAL_SCHEME = "http"  # DIAL is HTTP-only; no TLS variant exists on port 8009
 
 # Allowed key names for the key() command
 ALLOWED_KEYS = frozenset(

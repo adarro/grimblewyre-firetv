@@ -12,6 +12,7 @@ from .const import (
     API_KEY,
     DEFAULT_TIMEOUT,
     DIAL_PORT,
+    DIAL_SCHEME,
     FIRETV_PORT,
     MAX_TEXT_LENGTH,
     USER_AGENT,
@@ -223,7 +224,7 @@ class FireTV:
     async def wake(self) -> bool:
         """Wake the Fire TV via DIAL on port 8009."""
         self._require_ip()
-        url = f"http://{self.ip}:{self.dial_port}/apps/FireTVRemote"  # NOSONAR: DIAL wake is HTTP-only by protocol design (port 8009); no TLS variant exists
+        url = f"{DIAL_SCHEME}://{self.ip}:{self.dial_port}/apps/FireTVRemote"  # NOSONAR: DIAL is HTTP-only by protocol design; no TLS variant exists
         try:
             status, _ = await self._request(
                 "POST",

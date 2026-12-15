@@ -46,9 +46,9 @@ def package_version() -> str:
     )
 
 
-def fail(message: str) -> None:
+def fail(message: str) -> int:
     print(f"release-check: FAIL: {message}", file=sys.stderr)
-    sys.exit(1)
+    return 1
 
 
 def main() -> int:
@@ -59,22 +59,24 @@ def main() -> int:
 
     match = TAG_RE.match(tag)
     if match is None:
-        fail(f"tag {tag!r} does not match vMAJOR.MINOR.PATCH")
+        return fail(f"tag {tag!r} does not match vMAJOR.MINOR.PATCH")
 
     version = package_version()
     expected = f"{int(match.group(1))}.{int(match.group(2))}.{int(match.group(3))}"
     if version != expected:
-        fail(f"tag {tag} does not match package version {version}")
+        return fail(f"tag {tag} does not match package version {version}")
 
     project = tomllib.loads(PYPROJECT_FILE.read_text(encoding="utf-8")).get(
         "project", {}
     )
     if "version" in project:
-        fail("pyproject.toml must use dynamic versioning (no static [project] version)")
+        return fail(
+            "pyproject.toml must use dynamic versioning (no static [project] version)"
+        )
 
     changelog = CHANGELOG_FILE.read_text(encoding="utf-8")
     if f"## [{expected}]" not in changelog:
-        fail(f"CHANGELOG.md has no heading for [{expected}]")
+        return fail(f"CHANGELOG.md has no heading for [{expected}]")
 
     print(f"release-check: OK (tag={tag}, version={version})")
     return 0
