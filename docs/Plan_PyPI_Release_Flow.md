@@ -27,7 +27,7 @@ long-lived tokens.
 - **D3 — First published version:** `0.1.0` (a `.dev*` release would be
   invisible to unpinned `pip install`).
 - **D4 — Trigger:** signed annotated `vX.Y.Z` tag on `main`; PyPI publish is
-  additionally gated by a `pypi` environment with required reviewers.
+  additionally gated by a `pypi_pub` environment with required reviewers.
 - **D5 — Lint:** Trunk (`actionlint`, `bandit`, `black`, `checkov`,
   `git-diff-check`, `isort`, `markdownlint`, `pinact`, `prettier`, `ruff`,
   `taplo`, `trufflehog`, `yamllint`), mirroring the parent repository.
@@ -71,16 +71,16 @@ long-lived tokens.
 ### 4. One-time human configuration
 
 - [ ] Add a pending trusted publisher at pypi.org (owner `adarro`, repo
-      `grimblewyre-firetv`, workflow `release.yml`, environment `pypi`).
-- [ ] Add a pending trusted publisher at test.pypi.org (environment `testpypi`).
-- [ ] Create the `pypi` and `testpypi` GitHub environments; add required
-      reviewers to `pypi`.
+      `grimblewyre-firetv`, workflow `release.yml`, environment `pypi_pub`).
+- [ ] Add a pending trusted publisher at test.pypi.org (environment `testpypi_pub`).
+- [ ] Create the `pypi_pub` and `testpypi_pub` GitHub environments; add required
+      reviewers to `pypi_pub`.
 - [ ] Require branch protection on `main` and a `v*` tag-protection rule
       (issue #4).
 
 ### 5. First release run
 
-- [ ] Bump/confirm `0.1.0`, tag `v0.1.0` (signed), push, approve `pypi`.
+- [ ] Bump/confirm `0.1.0`, tag `v0.1.0` (signed), push, approve `pypi_pub`.
 - [ ] Verify the package on PyPI and post results to issue #2.
 - [ ] Bump the parent `firetv_client` submodule pin and update parent docs.
 

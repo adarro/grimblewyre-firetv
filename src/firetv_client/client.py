@@ -223,7 +223,7 @@ class FireTV:
     async def wake(self) -> bool:
         """Wake the Fire TV via DIAL on port 8009."""
         self._require_ip()
-        url = "http://%s:%s/apps/FireTVRemote" % (self.ip, self.dial_port)
+        url = f"http://{self.ip}:{self.dial_port}/apps/FireTVRemote"  # NOSONAR: DIAL wake is HTTP-only by protocol design (port 8009); no TLS variant exists
         try:
             status, _ = await self._request(
                 "POST",

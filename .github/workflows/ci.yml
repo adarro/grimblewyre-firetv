@@ -67,10 +67,7 @@ jobs:
           uv pip compile --universal --python-version 3.14 --extra test \
             --generate-hashes --no-header --format pylock.toml \
             -o /tmp/pylock.toml pyproject.toml
-          if ! cmp -s /tmp/pylock.toml pylock.toml; then
-            echo "::error::pylock.toml is out of date; regenerate with the README command"
-            exit 1
-          fi
+          python scripts/check_lock.py /tmp/pylock.toml pylock.toml
 
   package:
     runs-on: ubuntu-latest

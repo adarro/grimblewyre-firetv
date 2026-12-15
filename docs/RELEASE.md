@@ -8,12 +8,12 @@ Publishing uses PyPI trusted publishing (OIDC); there are no API tokens.
 1. Register a pending trusted publisher for **PyPI** at
    <https://pypi.org/manage/account/publishing/>: project name
    `grimblewyre-firetv`, owner `adarro`, repository `grimblewyre-firetv`,
-   workflow filename `release.yml`, environment `pypi`.
+   workflow filename `release.yml`, environment `pypi_pub`.
 2. Register the same pending publisher on **TestPyPI** at
    <https://test.pypi.org/manage/account/publishing/> with environment
-   `testpypi`.
-3. In GitHub, create the `pypi` and `testpypi` environments under repository
-   Settings → Environments, and add required reviewers to `pypi`.
+   `testpypi_pub`.
+3. In GitHub, create the `pypi_pub` and `testpypi_pub` environments under repository
+   Settings → Environments, and add required reviewers to `pypi_pub`.
 4. Enable branch protection on `main` (require status checks) and a `v*`
    tag-protection rule.
 
@@ -36,7 +36,7 @@ Publishing uses PyPI trusted publishing (OIDC); there are no API tokens.
 
 7. CI builds the distributions, publishes to TestPyPI, and runs the
    validate-from-TestPyPI job automatically.
-8. Approve the `pypi` environment deployment to publish to PyPI.
+8. Approve the `pypi_pub` environment deployment to publish to PyPI.
 9. Verify <https://pypi.org/project/grimblewyre-firetv/X.Y.Z/>: metadata,
    README rendering, files, and build attestations.
 10. Create the GitHub Release (or let the workflow generate it) using the

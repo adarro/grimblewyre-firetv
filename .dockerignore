@@ -35,4 +35,5 @@ wheels
 # Editor and OS noise
 .idea
 .vscode
+.clinerules
 .DS_Store

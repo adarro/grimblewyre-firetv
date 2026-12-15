@@ -45,7 +45,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     environment:
-      name: testpypi
+      name: testpypi_pub
       url: https://test.pypi.org/project/grimblewyre-firetv/
     permissions:
       id-token: write
@@ -82,7 +82,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     environment:
-      name: pypi
+      name: pypi_pub
       url: https://pypi.org/project/grimblewyre-firetv/
     permissions:
       id-token: write
