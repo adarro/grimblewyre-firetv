@@ -42,7 +42,7 @@ long-lived tokens.
 - [x] Raise the Python floor to 3.14 and tighten `aiohttp>=3.14,<4`.
 - [x] Remove the stale `[tool.poetry]` table (the backend is setuptools).
 - [x] Add classifiers, keywords, authors, and project URLs (no `License ::`
-  classifier — PEP 639 forbids it alongside `license = "MIT"`).
+      classifier — PEP 639 forbids it alongside `license = "MIT"`).
 - [x] Add `src/firetv_client/py.typed` and explicit package data.
 - [x] Add `[tool.pytest.ini_options]` (strict asyncio, function loop scope).
 - [x] Move `tests/simple_test.py` to a real `tests/test_import.py`.
@@ -50,7 +50,7 @@ long-lived tokens.
 - [x] Add a deterministic `MANIFEST.in`.
 - [x] Regenerate `pylock.toml` and `containers/requirements-*.txt` for 3.14.
 - [x] Update the container base images (`python:3.14-slim`,
-  `mambaorg/micromamba:2.10.0-ubuntu24.04`) and simplify the test runner.
+      `mambaorg/micromamba:2.10.0-ubuntu24.04`) and simplify the test runner.
 
 ### 2. Versioning
 
@@ -63,20 +63,20 @@ long-lived tokens.
 ### 3. CI and quality gates
 
 - [x] `ci.yml`: lint, type check, test matrix (3.14/3.15), lock drift,
-  coverage, package build, and artifact smoke tests.
+      coverage, package build, and artifact smoke tests.
 - [x] `release.yml`: build → TestPyPI → validate → PyPI (gated) → attest →
-  GitHub Release.
+      GitHub Release.
 - [x] Trunk configuration (`.trunk/`) mirroring the parent repository.
 
 ### 4. One-time human configuration
 
 - [ ] Add a pending trusted publisher at pypi.org (owner `adarro`, repo
-  `grimblewyre-firetv`, workflow `release.yml`, environment `pypi`).
+      `grimblewyre-firetv`, workflow `release.yml`, environment `pypi`).
 - [ ] Add a pending trusted publisher at test.pypi.org (environment `testpypi`).
 - [ ] Create the `pypi` and `testpypi` GitHub environments; add required
-  reviewers to `pypi`.
+      reviewers to `pypi`.
 - [ ] Require branch protection on `main` and a `v*` tag-protection rule
-  (issue #4).
+      (issue #4).
 
 ### 5. First release run
 

@@ -11,7 +11,14 @@ dependencies = ["aiohttp>=3.14,<4"]
 readme = "README.md"
 license = "MIT"
 authors = [{ name = "GrimbleWyre contributors" }]
-keywords = ["firetv", "fire-tv", "amazon", "remote", "home-assistant", "asyncio"]
+keywords = [
+  "firetv",
+  "fire-tv",
+  "amazon",
+  "remote",
+  "home-assistant",
+  "asyncio",
+]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Developers",
