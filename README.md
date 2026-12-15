@@ -78,9 +78,11 @@ python -m pip install -e ".[test]"
 
 Use `mamba` in place of `conda` for environment creation if preferred.
 
-### Containerized manager checks with Podman
+### Containerized manager checks with Podman or Docker
 
-Podman lets you try each manager without installing it on the host. From the repository root, build the selected manager image:
+Podman and Docker let you try each manager without installing it on the host. Both engines build the same [`containers/Containerfile`](containers/Containerfile), which has one target per manager. From the repository root, build the selected manager image.
+
+With Podman:
 
 ```shell
 podman build -f containers/Containerfile --target pip -t grimblewyre-firetv-test:pip .
@@ -89,13 +91,30 @@ podman build -f containers/Containerfile --target poetry -t grimblewyre-firetv-t
 podman build -f containers/Containerfile --target conda -t grimblewyre-firetv-test:conda .
 ```
 
-Run one image at a time; it copies the checkout into the container, creates the manager's environment, installs the package and test extra, starts the local mock device, and runs pytest. Each image runs as a non-root user, so the read-only bind mount only needs to be world-readable:
+With Docker:
+
+```shell
+docker build -f containers/Containerfile --target pip -t grimblewyre-firetv-test:pip .
+docker build -f containers/Containerfile --target uv -t grimblewyre-firetv-test:uv .
+docker build -f containers/Containerfile --target poetry -t grimblewyre-firetv-test:poetry .
+docker build -f containers/Containerfile --target conda -t grimblewyre-firetv-test:conda .
+```
+
+Run one image at a time; the entrypoint copies the checkout into a temporary directory inside the container, creates the manager's environment, installs the package and its test extra, starts the local mock device, and runs pytest. Each image runs as a non-root user, so the read-only bind mount only needs to be world-readable.
+
+With Podman:
 
 ```shell
 podman run --rm --volume "$PWD:/workspace:ro,Z" grimblewyre-firetv-test:uv
 ```
 
-Replace `uv` with `pip`, `poetry`, or `conda` to select another image. Omit `,Z` if SELinux relabeling is not needed on your platform. See [containers/README.md](containers/README.md) for details.
+With Docker:
+
+```shell
+docker run --rm --volume "$PWD:/workspace:ro" grimblewyre-firetv-test:uv
+```
+
+Replace `uv` with `pip`, `poetry`, or `conda` to select another image. The `,Z` relabel option is accepted by both engines and is only meaningful on SELinux systems; omit it on non-SELinux systems. On Windows PowerShell use `${PWD}:/workspace:ro`, and in `cmd.exe` use `%CD%:/workspace:ro`. Docker Desktop resolves bind mounts on the daemon host, so share the repository path under Settings → Resources → File Sharing first. See [containers/README.md](containers/README.md) for details.
 
 ## Usage
 
