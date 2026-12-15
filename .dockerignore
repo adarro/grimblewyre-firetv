@@ -1,0 +1,38 @@
+# Keep the Docker/Podman build context small. The Containerfile only COPYs
+# from `containers/`, but the tracked project files are kept in the context
+# (~816 KB) so the build works exactly like a fresh checkout. Podman honors
+# this same file.
+.git
+.gitignore
+
+# Python virtual environments and caches
+.venv
+venv
+env
+ENV
+env.bak
+venv.bak
+__pycache__
+*.py[cod]
+*$py.class
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.tox
+.nox
+.coverage
+.coverage.*
+htmlcov
+.hypothesis
+
+# Build artifacts
+build
+dist
+*.egg-info
+.eggs
+wheels
+
+# Editor and OS noise
+.idea
+.vscode
+.DS_Store
