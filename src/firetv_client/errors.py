@@ -10,8 +10,6 @@ Integration code should map these to Home Assistant error domains:
 - DeviceError -> abort
 """
 
-from typing import Optional
-
 
 class TVError(Exception):
     """Base exception for all Fire TV client errors.
@@ -23,7 +21,7 @@ class TVError(Exception):
     """
 
     def __init__(
-        self, message: str, status: Optional[int] = None, detail: Optional[str] = None
+        self, message: str, status: int | None = None, detail: str | None = None
     ):
         super().__init__(message)
         self.message = message
@@ -59,9 +57,9 @@ class AuthenticationError(TVError):
     def __init__(
         self,
         message: str = "The TV no longer accepts this remote. Pair again.",
-        detail: Optional[str] = None,
+        detail: str | None = None,
         *,
-        status: Optional[int] = 401,
+        status: int | None = 401,
     ):
         super().__init__(message, status=status, detail=detail)
 
@@ -81,8 +79,8 @@ class ValidationError(TVError):
     def __init__(
         self,
         message: str = "Invalid command for this device.",
-        status: Optional[int] = 400,
-        detail: Optional[str] = None,
+        status: int | None = 400,
+        detail: str | None = None,
     ):
         super().__init__(message, status=status, detail=detail)
 
@@ -99,8 +97,8 @@ class DeviceError(TVError):
     def __init__(
         self,
         message: str = "Fire TV returned an error.",
-        status: Optional[int] = None,
-        detail: Optional[str] = None,
+        status: int | None = None,
+        detail: str | None = None,
     ):
         super().__init__(message, status=status, detail=detail)
 

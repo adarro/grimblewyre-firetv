@@ -17,4 +17,6 @@ Key features:
 
 from .client import FireTV
 
-__version__ = "0.1.0.dev1"
+__all__ = ["FireTV", "__version__"]
+
+__version__ = "0.1.0"
