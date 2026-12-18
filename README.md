@@ -63,8 +63,12 @@ uv pip install --no-deps -e .
 Regenerate the universal lock after changing dependencies with:
 
 ```shell
-uv pip compile --universal --python-version 3.14 --extra test --generate-hashes --no-header --format pylock.toml -o pylock.toml pyproject.toml
+uv pip compile --upgrade --universal --python-version 3.14 --extra test --generate-hashes --no-header --format pylock.toml -o pylock.toml pyproject.toml
 ```
+
+`--upgrade` forces a full re-resolution; without it, `uv pip compile` preserves the
+versions already pinned in an existing `pylock.toml`, so newly released transitive
+dependencies (such as `multidict`) would not be picked up.
 
 `pylock.toml` pins dependencies with sha256 hashes and they all resolve to prebuilt wheels, so
 `uv pip sync` installs no third-party source distribution; the editable `-e .` step builds only
