@@ -70,13 +70,14 @@ long-lived tokens.
 
 ### 4. One-time human configuration
 
-- [ ] Add a pending trusted publisher at pypi.org (owner `adarro`, repo
+- [x] Add a pending trusted publisher at pypi.org (owner `truthencode`, repo
       `grimblewyre-firetv`, workflow `release.yml`, environment `pypi_pub`).
-- [ ] Add a pending trusted publisher at test.pypi.org (environment `testpypi_pub`).
-- [ ] Create the `pypi_pub` and `testpypi_pub` GitHub environments; add required
-      reviewers to `pypi_pub`.
-- [ ] Require branch protection on `main` and a `v*` tag-protection rule
-      (issue #4).
+- [x] Add a pending trusted publisher at test.pypi.org (owner `truthencode`,
+      environment `testpypi_pub`).
+- [x] Create the `pypi_pub` and `testpypi_pub` GitHub environments; add required
+      reviewers to `pypi_pub` (and remove them from `testpypi_pub`).
+- [ ] Require branch protection on `main` (require-PR rule done; status checks,
+      approvals, and a `v*` tag-protection rule pending — issue #4).
 
 ### 5. First release run
 
