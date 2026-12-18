@@ -167,7 +167,13 @@ poetry.toml
 # ruff
 .ruff_cache/
 
+# Generated lockfile drift check (see scripts/check_lock.py)
+pylock.fresh.toml
+
 # LSP config files
 pyrightconfig.json
 
 # End of https://www.toptal.com/developers/gitignore/api/python
+
+# Local CI log downloads (diagnostics only, never commit)
+logtemp/

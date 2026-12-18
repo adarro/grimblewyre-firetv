@@ -1,8 +1,27 @@
 # GrimbleWyre Fire TV Client
 
+[![CI](https://github.com/truthencode/grimblewyre-firetv/actions/workflows/ci.yml/badge.svg)](https://github.com/truthencode/grimblewyre-firetv/actions/workflows/ci.yml)
+[![PyPI version](https://img.shields.io/pypi/v/grimblewyre-firetv.svg)](https://pypi.org/project/grimblewyre-firetv/)
+[![Python versions](https://img.shields.io/pypi/pyversions/grimblewyre-firetv.svg)](https://pypi.org/project/grimblewyre-firetv/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/truthencode/grimblewyre-firetv/blob/main/LICENSE)
+
 An asynchronous Python client for the community-documented local Fire TV remote API. This package is framework-agnostic and does not depend on Home Assistant.
 
-> **Development status:** `0.1.0.dev1`. This is an early development package; pairing, discovery, and the complete library contract are not implemented. It has not been released to PyPI.
+> **Development status:** `0.1.0`. Early development: pairing, discovery, and the complete library contract are not implemented yet.
+
+## Installation
+
+Install from [PyPI](https://pypi.org/project/grimblewyre-firetv/):
+
+```shell
+pip install grimblewyre-firetv
+```
+
+The distribution is named `grimblewyre-firetv`; its Python import is `firetv_client`:
+
+```python
+from firetv_client import FireTV
+```
 
 ## Features
 
@@ -15,16 +34,16 @@ The protocol is community-documented and may change with device firmware. Volume
 
 ## Development environments
 
-The package requires Python 3.8 or newer. The examples below use Python 3.12. Each workflow installs the project and its test dependencies into an isolated environment.
+The package requires Python 3.14 or newer. Each workflow installs the project and its test dependencies into an isolated environment.
 
 ### `venv` and pip
 
 From the repository root:
 
 ```shell
-python3.12 -m venv .venv
+python3.14 -m venv .venv
 source .venv/bin/activate
-# Windows PowerShell: py -3.12 -m venv .venv
+# Windows PowerShell: py -3.14 -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -e ".[test]"
@@ -32,10 +51,10 @@ python -m pip install -e ".[test]"
 
 ### uv
 
-The checked-in [`pylock.toml`](pylock.toml) pins runtime and test dependencies for a reproducible install.
+The checked-in [`pylock.toml`](https://github.com/truthencode/grimblewyre-firetv/blob/main/pylock.toml) pins runtime and test dependencies for a reproducible install.
 
 ```shell
-uv venv --python 3.12
+uv venv --python 3.14
 source .venv/bin/activate
 uv pip sync --preview-features pylock pylock.toml
 uv pip install --no-deps -e .
@@ -44,34 +63,38 @@ uv pip install --no-deps -e .
 Regenerate the universal lock after changing dependencies with:
 
 ```shell
-uv pip compile --universal --python-version 3.8 --extra test --generate-hashes --no-header --format pylock.toml -o pylock.toml pyproject.toml
+uv pip compile --upgrade --universal --python-version 3.14 --extra test --generate-hashes --no-header --format pylock.toml -o pylock.toml pyproject.toml
 ```
+
+`--upgrade` forces a full re-resolution; without it, `uv pip compile` preserves the
+versions already pinned in an existing `pylock.toml`, so newly released transitive
+dependencies (such as `multidict`) would not be picked up.
 
 `pylock.toml` pins dependencies with sha256 hashes and they all resolve to prebuilt wheels, so
 `uv pip sync` installs no third-party source distribution; the editable `-e .` step builds only
 this package's own declarative configuration. The containerized check marks SonarQube's security
 hotspot on the `uv pip sync` line as reviewed for these reasons (see
-[`containers/run-manager-tests.sh`](containers/run-manager-tests.sh)).
+[`containers/run-manager-tests.sh`](https://github.com/truthencode/grimblewyre-firetv/blob/main/containers/run-manager-tests.sh)).
 
 ### Poetry
 
 ```shell
-poetry env use 3.12
+poetry env use 3.14
 poetry install --extras test
 ```
 
 `poetry install` builds this package from source using its `setuptools.build_meta` backend
-(see `[build-system]` in [`pyproject.toml`](pyproject.toml)). The build is fully declarative —
+(see `[build-system]` in [`pyproject.toml`](https://github.com/truthencode/grimblewyre-firetv/blob/main/pyproject.toml)). The build is fully declarative —
 there is no `setup.py` — so no custom setup scripts run, and the only code executed is this
 repository's own build configuration. Runtime and test dependencies (aiohttp, pytest, and
 friends) all publish prebuilt wheels, so no third-party setup scripts are executed either.
 The containerized check marks SonarQube's security hotspot on the `poetry install` line as
-reviewed for these reasons (see [`containers/run-manager-tests.sh`](containers/run-manager-tests.sh)).
+reviewed for these reasons (see [`containers/run-manager-tests.sh`](https://github.com/truthencode/grimblewyre-firetv/blob/main/containers/run-manager-tests.sh)).
 
 ### Conda or Mamba
 
 ```shell
-conda create --name grimblewyre-firetv python=3.12 pip
+conda create --name grimblewyre-firetv python=3.14 pip
 conda activate grimblewyre-firetv
 python -m pip install -e ".[test]"
 ```
@@ -80,41 +103,41 @@ Use `mamba` in place of `conda` for environment creation if preferred.
 
 ### Containerized manager checks with Podman or Docker
 
-Podman and Docker let you try each manager without installing it on the host. Both engines build the same [`containers/Containerfile`](containers/Containerfile), which has one target per manager. From the repository root, build the selected manager image.
-
-With Podman:
+Both engines can try each manager without installing it on the host, using the same [`containers/Containerfile`](https://github.com/truthencode/grimblewyre-firetv/blob/main/containers/Containerfile) and the same flags. From the repository root, build the selected manager image:
 
 ```shell
+# Podman
 podman build -f containers/Containerfile --target pip -t grimblewyre-firetv-test:pip .
 podman build -f containers/Containerfile --target uv -t grimblewyre-firetv-test:uv .
 podman build -f containers/Containerfile --target poetry -t grimblewyre-firetv-test:poetry .
 podman build -f containers/Containerfile --target conda -t grimblewyre-firetv-test:conda .
-```
 
-With Docker:
-
-```shell
+# Docker
 docker build -f containers/Containerfile --target pip -t grimblewyre-firetv-test:pip .
 docker build -f containers/Containerfile --target uv -t grimblewyre-firetv-test:uv .
 docker build -f containers/Containerfile --target poetry -t grimblewyre-firetv-test:poetry .
 docker build -f containers/Containerfile --target conda -t grimblewyre-firetv-test:conda .
 ```
 
-Run one image at a time; the entrypoint copies the checkout into a temporary directory inside the container, creates the manager's environment, installs the package and its test extra, starts the local mock device, and runs pytest. Each image runs as a non-root user, so the read-only bind mount only needs to be world-readable.
-
-With Podman:
+Run one image at a time; it copies the checkout into the container, creates the manager's environment, installs the package and test extra, and runs pytest (a session fixture starts the mock Fire TV automatically). Each image runs as a non-root user, so the read-only bind mount only needs to be world-readable:
 
 ```shell
+# Podman
 podman run --rm --volume "$PWD:/workspace:ro,Z" grimblewyre-firetv-test:uv
+
+# Docker
+docker run --rm --volume "$PWD:/workspace:ro,Z" grimblewyre-firetv-test:uv
 ```
 
-With Docker:
+Replace `uv` with `pip`, `poetry`, or `conda` to select another image. Omit `,Z` if SELinux relabeling is not needed on your platform (both engines accept it). A few Docker-specific notes:
 
-```shell
-docker run --rm --volume "$PWD:/workspace:ro" grimblewyre-firetv-test:uv
-```
+- Docker needs a running daemon; on Linux your user must be in the `docker` group or prefix the commands with `sudo`.
+- The `-f containers/Containerfile` argument is required because the build file is not named `Dockerfile`.
+- Docker's default builder (BuildKit) builds only the stages your `--target` depends on. The legacy builder (`DOCKER_BUILDKIT=0`) builds every preceding stage, so `--target conda` would also build `pip`, `uv`, and `poetry`.
+- On Docker Desktop, bind mounts attach to the daemon's VM, so the repository path must be shared under Settings → Resources → File Sharing. On Windows PowerShell use `--volume "${PWD}:/workspace:ro"`, and in `cmd` use `%cd%`.
+- A root [`.dockerignore`](https://github.com/truthencode/grimblewyre-firetv/blob/main/.dockerignore) keeps the Docker build context small; Podman honors it as well.
 
-Replace `uv` with `pip`, `poetry`, or `conda` to select another image. The `,Z` relabel option is accepted by both engines and is only meaningful on SELinux systems; omit it on non-SELinux systems. On Windows PowerShell use `${PWD}:/workspace:ro`, and in `cmd.exe` use `%CD%:/workspace:ro`. Docker Desktop resolves bind mounts on the daemon host, so share the repository path under Settings → Resources → File Sharing first. See [containers/README.md](containers/README.md) for details.
+See [`containers/README.md`](https://github.com/truthencode/grimblewyre-firetv/blob/main/containers/README.md) for details.
 
 ## Usage
 
@@ -126,29 +149,27 @@ async def send_home():
     await tv.key("home")
 ```
 
-`FireTV` expects a hostname or IP address and an existing token for authenticated commands. See the [GrimbleWyre architecture plan](https://github.com/adarro/grimblewyre/blob/main/docs/Plan_Architecture.md) for the wider project design and limitations.
+`FireTV` expects a hostname or IP address and an existing token for authenticated commands. See the [GrimbleWyre architecture plan](https://github.com/truthencode/grimblewyre/blob/main/docs/Plan_Architecture.md) for the wider project design and limitations.
 
 ## Tests
 
-For a manually managed environment, start the local mock device in one terminal:
-
-```shell
-python tests/mock_firetv_simple.py
-```
-
-Then, from the repository root in another terminal using the same environment, run:
+Run the suite from the repository root in the project environment:
 
 ```shell
 python -m pytest
 ```
 
-The current integration-style tests use the mock HTTPS endpoint on `127.0.0.1:18080` and mock DIAL endpoint on `127.0.0.1:8009`.
+A session fixture in [`tests/conftest.py`](https://github.com/truthencode/grimblewyre-firetv/blob/main/tests/conftest.py) starts the mock Fire TV automatically, so no separate process is needed. The integration-style tests use the mock HTTPS endpoint on `127.0.0.1:18080` and the mock DIAL endpoint on `127.0.0.1:8009`.
+
+## Versioning and releases
+
+This project follows [SemVer](https://semver.org/) with pre-1.0 conventions documented in [`CHANGELOG.md`](https://github.com/truthencode/grimblewyre-firetv/blob/main/CHANGELOG.md). Releases are published to PyPI from signed `v*` tags on `main`; see [`docs/Plan_PyPI_Release_Flow.md`](https://github.com/truthencode/grimblewyre-firetv/blob/main/docs/Plan_PyPI_Release_Flow.md) and [`docs/RELEASE.md`](https://github.com/truthencode/grimblewyre-firetv/blob/main/docs/RELEASE.md) for the full workflow.
 
 ## License and provenance
 
-Licensed under the MIT License; see [LICENSE](LICENSE). The client is a separate asynchronous implementation and does not copy the `firetv-remote` proof-of-concept. The Fire TV protocol is community-documented; see [ADR-05](https://github.com/adarro/grimblewyre/blob/main/docs/ADR_05_provenance.md) for protocol and prior-art references.
+Licensed under the MIT License; see [LICENSE](https://github.com/truthencode/grimblewyre-firetv/blob/main/LICENSE). The client is a separate asynchronous implementation and does not copy the `firetv-remote` proof-of-concept. The Fire TV protocol is community-documented; see [ADR-05](https://github.com/truthencode/grimblewyre/blob/main/docs/ADR_05_provenance.md) for protocol and prior-art references.
 
 ## Project
 
-- [GrimbleWyre parent repository](https://github.com/adarro/grimblewyre)
-- [Issues](https://github.com/adarro/grimblewyre-firetv/issues)
+- [GrimbleWyre parent repository](https://github.com/truthencode/grimblewyre)
+- [Issues](https://github.com/truthencode/grimblewyre-firetv/issues)
