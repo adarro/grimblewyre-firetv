@@ -25,3 +25,10 @@ framework-agnostic and has no Home Assistant dependency.
 
 See [docs/Plan_PyPI_Release_Flow.md](docs/Plan_PyPI_Release_Flow.md) and
 [docs/RELEASE.md](docs/RELEASE.md) for the full publishing workflow.
+
+## Repository migration
+
+See [docs/Plan_Org_Migration.md](docs/Plan_Org_Migration.md) for the plan to move
+`grimblewyre-firetv` and its parent `grimblewyre` to the `truthencode` GitHub
+organization before the first PyPI publish. The actual transfers are not part of
+this repository's PR flow; they are gated on PR #9 landing green first.
