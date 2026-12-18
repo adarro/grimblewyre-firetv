@@ -1,0 +1,3 @@
+[bandit]
+exclude: tests,dist,.venv,.mypy_cache,.pytest_cache,.ruff_cache
+skips: B404,B603,B607
