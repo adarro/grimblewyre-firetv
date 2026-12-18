@@ -32,11 +32,11 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/adarro/grimblewyre"
-Repository = "https://github.com/adarro/grimblewyre-firetv"
-Issues = "https://github.com/adarro/grimblewyre-firetv/issues"
-Changelog = "https://github.com/adarro/grimblewyre-firetv/blob/main/CHANGELOG.md"
-Documentation = "https://github.com/adarro/grimblewyre-firetv#readme"
+Homepage = "https://github.com/truthencode/grimblewyre"
+Repository = "https://github.com/truthencode/grimblewyre-firetv"
+Issues = "https://github.com/truthencode/grimblewyre-firetv/issues"
+Changelog = "https://github.com/truthencode/grimblewyre-firetv/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/truthencode/grimblewyre-firetv#readme"
 
 [project.optional-dependencies]
 test = [

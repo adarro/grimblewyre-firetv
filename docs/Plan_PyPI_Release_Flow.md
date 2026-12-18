@@ -4,7 +4,7 @@
 
 Implemented on `issue-2-pypi-release-flow` for the `grimblewyre-firetv`
 standalone client (issue
-[#2](https://github.com/adarro/grimblewyre-firetv/issues/2)). Packaging,
+[#2](https://github.com/truthencode/grimblewyre-firetv/issues/2)). Packaging,
 versioning, local/container validation, and the CI/release workflows are in
 place. The remaining steps are one-time human configuration on PyPI/GitHub and
 the first `0.1.0` tag.
