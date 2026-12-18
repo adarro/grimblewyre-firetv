@@ -76,8 +76,8 @@ long-lived tokens.
       environment `testpypi_pub`).
 - [x] Create the `pypi_pub` and `testpypi_pub` GitHub environments; add required
       reviewers to `pypi_pub` (and remove them from `testpypi_pub`).
-- [ ] Require branch protection on `main` (require-PR rule done; status checks,
-      approvals, and a `v*` tag-protection rule pending — issue #4).
+- [x] Require branch protection on `main` (status checks + approvals) and a `v*`
+      tag-protection rule (issue #4).
 
 ### 5. First release run
 

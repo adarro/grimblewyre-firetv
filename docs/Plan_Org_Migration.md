@@ -102,8 +102,8 @@ can cover the repositories, then publish `grimblewyre-firetv` to PyPI.
 - [x] Fix pre-existing gap: required reviewers added to `pypi_pub`, removed from
       `testpypi_pub`.
 - [x] Add pending publishers at pypi.org and test.pypi.org (owner `truthencode`).
-- [ ] Add required status checks + approvals to `main`, and a `v*` tag rule
-      (basic "require PR" done; issue #4).
+- [x] Add required status checks + approvals to `main`, and a `v*` tag rule
+      (issue #4).
 
 ### 8. Dry run, then first publish
 
