@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare a freshly compiled pylock.toml against the committed one.
 
-Run after ``uv pip compile ... -o pylock.toml.fresh pyproject.toml`` (see the
+Run after ``uv pip compile ... -o pylock.fresh.toml pyproject.toml`` (see the
 `lock-drift` job in `.github/workflows/ci.yml`). Both files are parsed and the
 resulting TOML structures compared, so formatting differences (e.g. applied by
 taplo) do not count as drift.
@@ -11,7 +11,7 @@ import sys
 import tomllib
 from pathlib import Path
 
-FRESH_LOCK = Path("pylock.toml.fresh")
+FRESH_LOCK = Path("pylock.fresh.toml")
 COMMITTED_LOCK = Path("pylock.toml")
 
 

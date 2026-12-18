@@ -82,7 +82,7 @@ jobs:
         run: |
           uv pip compile --universal --python-version 3.14 --extra test \
             --generate-hashes --no-header --format pylock.toml \
-            -o pylock.toml.fresh pyproject.toml
+            -o pylock.fresh.toml pyproject.toml
           python scripts/check_lock.py
 
   package:

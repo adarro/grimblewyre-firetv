@@ -168,7 +168,7 @@ poetry.toml
 .ruff_cache/
 
 # Generated lockfile drift check (see scripts/check_lock.py)
-pylock.toml.fresh
+pylock.fresh.toml
 
 # LSP config files
 pyrightconfig.json
