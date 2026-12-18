@@ -40,7 +40,7 @@ docker run --rm --volume "$PWD:/workspace:ro" grimblewyre-firetv-test:uv
 
 Replace the image tag with `:pip`, `:poetry`, or `:conda` to use another manager. The `Z` mount option is useful on SELinux systems; omit it on systems that do not use SELinux. Each target is independent, so only build the image you want to test.
 
-### Docker-specific notes
+## Docker-specific notes
 
 Docker accepts the same `-f containers/Containerfile`, `--target`, and read-only bind mount, but its workflow differs in a few ways:
 
