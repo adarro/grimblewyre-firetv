@@ -2,11 +2,11 @@
 
 ## Status
 
-Not started. Tracked in issue
-[#12](https://github.com/adarro/grimblewyre-firetv/issues/12). Authored before
-the repository transfers and before the first PyPI publish, in the window where
-the cost of moving is lowest: `grimblewyre-firetv` does not exist on PyPI or
-TestPyPI, has no `v*` tags, no forks, and a single open PR (#9).
+In progress. Tracked in issue
+[#12](https://github.com/truthencode/grimblewyre-firetv/issues/12). The transfer,
+branch/tag protection, PyPI publishers, Pages re-deploy, and the reference
+rewrite are complete. Remaining: the optional Trunk GitHub App install, the
+TestPyPI dry run, and the first `v0.1.0` tag.
 
 ## Goal
 
@@ -78,24 +78,25 @@ can cover the repositories, then publish `grimblewyre-firetv` to PyPI.
 
 - [x] Repoint local remotes (HTTPS; org SSO blocks SSH until the key is authorized).
 - [x] Verify repo ids unchanged; ruleset/environments survived.
-- [ ] Confirm org Actions policy allows all third-party actions used by the workflows.
-- [ ] Re-check child issue assignees (personal→org clears non-org assignees).
+- [x] Confirm org Actions policy allows third-party actions (CI runs green at truthencode).
+- [x] Re-check child issue assignees intact (all `adarro` assignments retained).
 
 ### 4. Restore Pages
 
-- [ ] `gh workflow run pages.yml -R truthencode/grimblewyre --ref main`
-- [ ] Verify `https://truthencode.github.io/grimblewyre/` renders.
+- [x] Pages re-deployed on the `main` push (auto-triggered by `pages.yml`).
+- [x] Verify `https://truthencode.github.io/grimblewyre/` renders (HTTP 200).
 
 ### 5. Rewrite references
 
-- [ ] Child: rewrite all **28** `adarro` references across 5 files.
-- [ ] Parent: rewrite **13** of **19**; preserve 6 (see matrix below).
-- [ ] `git submodule sync --recursive` in the parent.
+- [x] Child: rewrite all **28** `adarro` references across 5 files.
+- [x] Parent: rewrite **13** of **19**; preserve 6 (see matrix below).
+- [x] `git submodule sync --recursive` in the parent.
 
 ### 6. Trunk Platform + SonarQube Cloud
 
 - [ ] Install the Trunk GitHub App on `truthencode` (optional Merge Queue after publish).
-- [ ] Rebind/re-import the SonarQube Cloud project; update `.vscode/settings.json`.
+- [x] SonarQube Cloud auto-provisioned at `truthencode_grimblewyre-firetv` (verifying
+      on PR #9); `.vscode/settings.json` updated.
 
 ### 7. PyPI publishers, environments, protection
 
