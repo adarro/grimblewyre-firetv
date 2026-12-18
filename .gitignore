@@ -174,3 +174,6 @@ pylock.fresh.toml
 pyrightconfig.json
 
 # End of https://www.toptal.com/developers/gitignore/api/python
+
+# Local CI log downloads (diagnostics only, never commit)
+logtemp/
