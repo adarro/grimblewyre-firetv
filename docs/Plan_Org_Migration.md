@@ -65,19 +65,19 @@ can cover the repositories, then publish `grimblewyre-firetv` to PyPI.
 
 ### 1. Preflight
 
-- [ ] Snapshot both repos' rulesets/environments/pages for post-transfer diffing.
-- [ ] Bare-clone backups of both repos to `/tmp`.
-- [ ] Record the numeric repo ids (proving transfer, not recreate).
+- [x] Snapshot both repos' rulesets/environments/pages for post-transfer diffing.
+- [x] Bare-clone backups of both repos to `/tmp`.
+- [x] Record the numeric repo ids (proving transfer, not recreate).
 
 ### 2. Transfer (child first)
 
-- [ ] `gh api -X POST repos/adarro/grimblewyre-firetv/transfer -f new_owner=truthencode`
-- [ ] `gh api -X POST repos/adarro/grimblewyre/transfer -f new_owner=truthencode`
+- [x] `gh api -X POST repos/adarro/grimblewyre-firetv/transfer -f new_owner=truthencode`
+- [x] `gh api -X POST repos/adarro/grimblewyre/transfer -f new_owner=truthencode`
 
 ### 3. Local + GitHub hygiene
 
-- [ ] `git remote set-url origin git@github.com:truthencode/...` for both clones.
-- [ ] Verify repo ids unchanged; ruleset/environments survived.
+- [x] Repoint local remotes (HTTPS; org SSO blocks SSH until the key is authorized).
+- [x] Verify repo ids unchanged; ruleset/environments survived.
 - [ ] Confirm org Actions policy allows all third-party actions used by the workflows.
 - [ ] Re-check child issue assignees (personal→org clears non-org assignees).
 
