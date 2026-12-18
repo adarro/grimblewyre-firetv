@@ -59,7 +59,9 @@ can cover the repositories, then publish `grimblewyre-firetv` to PyPI.
 - [x] Fix the `pinact` version/comment mismatch and add full-version action comments.
 - [x] Grant `checks: write` on the `lint` job so Trunk can post annotations.
 - [x] Demote the duplicate H1 in `.clinerules/rules/*.md`.
-- [ ] `python -m pytest` + `trunk check --all` + container manager tests green.
+- [x] `python -m pytest` (3.14/3.15) and `trunk check --all` green; pip/uv/conda
+      container tests green (poetry is a pre-existing dynamic-versioning
+      exception, tracked in issue #13).
 
 ### 1. Preflight
 
