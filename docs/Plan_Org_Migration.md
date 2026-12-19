@@ -2,11 +2,11 @@
 
 ## Status
 
-In progress. Tracked in issue
-[#12](https://github.com/truthencode/grimblewyre-firetv/issues/12). The transfer,
-branch/tag protection, PyPI publishers, Pages re-deploy, reference rewrite,
-PR #9 merge, and the TestPyPI dry run are complete. Remaining: the optional
-Trunk GitHub App install and the first `v0.1.1` tag.
+Complete. The migration to `truthencode`, reference rewrite, branch/tag
+protection, Pages re-deploy, PyPI trusted publishers, and the first release
+(`v0.1.1`) are all done. Remaining follow-ups: the parent `firetv_client`
+submodule pin bump (`### 9`) and the optional Trunk GitHub App install; the
+durable `.dev` dry-run improvement is tracked in issue #14.
 
 ## Goal
 
@@ -109,7 +109,7 @@ can cover the repositories, then publish `grimblewyre-firetv` to PyPI.
 ### 8. Dry run, then first publish
 
 - [x] `workflow_dispatch` on `release.yml` (TestPyPI publish + validate succeeded).
-- [ ] Tag `v0.1.1` (signed), approve `pypi_pub`, verify on PyPI.
+- [x] Tag `v0.1.1` (signed), approve `pypi_pub`, verify on PyPI.
 
 ### 9. Parent follow-ups
 

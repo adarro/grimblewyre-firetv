@@ -81,8 +81,8 @@ long-lived tokens.
 
 ### 5. First release run
 
-- [ ] Bump/confirm `0.1.1`, tag `v0.1.1` (signed), push, approve `pypi_pub`.
-- [ ] Verify the package on PyPI and post results to issue #2.
+- [x] Bump/confirm `0.1.1`, tag `v0.1.1` (signed), push, approve `pypi_pub`.
+- [x] Verify the package on PyPI and post results to issue #2.
 - [ ] Bump the parent `firetv_client` submodule pin and update parent docs.
 
 ## Completion criteria
