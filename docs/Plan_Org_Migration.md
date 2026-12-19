@@ -113,8 +113,8 @@ can cover the repositories, then publish `grimblewyre-firetv` to PyPI.
 
 ### 9. Parent follow-ups
 
-- [ ] Bump the stale `firetv_client` submodule pin to `v0.1.1`.
-- [ ] Update parent docs (`Plan_Architecture.md`, ADR-07, extraction plan).
+- [x] Bump the stale `firetv_client` submodule pin to `v0.1.1`.
+- [x] Update parent docs (`Plan_Architecture.md`, ADR-07, extraction plan).
 
 ## Rewrite matrix
 
