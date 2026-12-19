@@ -7,7 +7,7 @@ standalone client (issue
 [#2](https://github.com/truthencode/grimblewyre-firetv/issues/2)). Packaging,
 versioning, local/container validation, and the CI/release workflows are in
 place. The remaining steps are one-time human configuration on PyPI/GitHub and
-the first `0.1.0` tag.
+the first `0.1.1` tag.
 
 ## Goal
 
@@ -24,7 +24,7 @@ long-lived tokens.
   `[tool.setuptools.dynamic] version = {attr = "firetv_client.__version__"}`;
   `src/firetv_client/__init__.py` is authoritative and `scripts/check_release.py`
   enforces tag == version == CHANGELOG heading.
-- **D3 — First published version:** `0.1.0` (a `.dev*` release would be
+- **D3 — First published version:** `0.1.1` (a `.dev*` release would be
   invisible to unpinned `pip install`).
 - **D4 — Trigger:** signed annotated `vX.Y.Z` tag on `main`; PyPI publish is
   additionally gated by a `pypi_pub` environment with required reviewers.
@@ -55,9 +55,9 @@ long-lived tokens.
 ### 2. Versioning
 
 - [x] Single source of truth (dynamic `attr:` version).
-- [x] `CHANGELOG.md` (Keep a Changelog) with a `0.1.0` entry.
+- [x] `CHANGELOG.md` (Keep a Changelog) with a `0.1.1` entry.
 - [x] `scripts/check_release.py` consistency gate.
-- [ ] Create the `0.1.0 — first PyPI release` milestone.
+- [ ] Create the `0.1.1 — first PyPI release` milestone.
 - [ ] Open the sub-issues for remaining work (see issue #2).
 
 ### 3. CI and quality gates
@@ -81,13 +81,13 @@ long-lived tokens.
 
 ### 5. First release run
 
-- [ ] Bump/confirm `0.1.0`, tag `v0.1.0` (signed), push, approve `pypi_pub`.
+- [ ] Bump/confirm `0.1.1`, tag `v0.1.1` (signed), push, approve `pypi_pub`.
 - [ ] Verify the package on PyPI and post results to issue #2.
 - [ ] Bump the parent `firetv_client` submodule pin and update parent docs.
 
 ## Completion criteria
 
-- `pip install grimblewyre-firetv==0.1.0` works in a clean venv on 3.14/3.15.
+- `pip install grimblewyre-firetv==0.1.1` works in a clean venv on 3.14/3.15.
 - Publishing happens only from a signed `v*` tag via OIDC, with no stored tokens.
 - `twine check --strict` and the wheel audit pass on every PR.
 - Version, tag, and CHANGELOG are enforced to agree by CI.

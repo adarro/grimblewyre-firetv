@@ -7,7 +7,7 @@
 
 An asynchronous Python client for the community-documented local Fire TV remote API. This package is framework-agnostic and does not depend on Home Assistant.
 
-> **Development status:** `0.1.0`. Early development: pairing, discovery, and the complete library contract are not implemented yet.
+> **Development status:** `0.1.1`. Early development: pairing, discovery, and the complete library contract are not implemented yet.
 
 ## Installation
 

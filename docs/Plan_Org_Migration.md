@@ -6,7 +6,7 @@ In progress. Tracked in issue
 [#12](https://github.com/truthencode/grimblewyre-firetv/issues/12). The transfer,
 branch/tag protection, PyPI publishers, Pages re-deploy, reference rewrite,
 PR #9 merge, and the TestPyPI dry run are complete. Remaining: the optional
-Trunk GitHub App install and the first `v0.1.0` tag.
+Trunk GitHub App install and the first `v0.1.1` tag.
 
 ## Goal
 
@@ -109,11 +109,11 @@ can cover the repositories, then publish `grimblewyre-firetv` to PyPI.
 ### 8. Dry run, then first publish
 
 - [x] `workflow_dispatch` on `release.yml` (TestPyPI publish + validate succeeded).
-- [ ] Tag `v0.1.0` (signed), approve `pypi_pub`, verify on PyPI.
+- [ ] Tag `v0.1.1` (signed), approve `pypi_pub`, verify on PyPI.
 
 ### 9. Parent follow-ups
 
-- [ ] Bump the stale `firetv_client` submodule pin to `v0.1.0`.
+- [ ] Bump the stale `firetv_client` submodule pin to `v0.1.1`.
 - [ ] Update parent docs (`Plan_Architecture.md`, ADR-07, extraction plan).
 
 ## Rewrite matrix
@@ -139,7 +139,7 @@ can cover the repositories, then publish `grimblewyre-firetv` to PyPI.
 - Both repo ids unchanged; remotes point at `truthencode`; no `adarro` hits remain
   except the six intentional parent exceptions and the two ADR-05 provenance lines.
 - Pages live at `truthencode.github.io/grimblewyre/`.
-- `pip install grimblewyre-firetv==0.1.0` works on 3.14 and 3.15 from
+- `pip install grimblewyre-firetv==0.1.1` works on 3.14 and 3.15 from
   `truthencode`-built metadata.
 - Publishing happens only from a signed `v*` tag via OIDC, gated by `pypi_pub`
   reviewers.

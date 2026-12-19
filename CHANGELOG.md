@@ -10,7 +10,7 @@ breaking changes; PATCH versions contain backward-compatible fixes only.
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-12-14
+## [0.1.1] - 2026-12-18
 
 ### Added
 
