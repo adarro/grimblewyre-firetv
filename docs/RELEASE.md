@@ -58,7 +58,12 @@ remove the release from installs that recorded the hashes.
 
 ## Dry runs
 
-To validate the machinery without tagging, use the `workflow_dispatch` path on
-`release.yml`, or publish a `.devN` version. Remember that TestPyPI is not
-durable storage: re-uploading the same version may fail, so increment `.devN`
-for repeated runs.
+To build the distributions without tagging or publishing, use the
+`workflow_dispatch` path on `release.yml` — it builds the sdist/wheel, attests
+provenance, and uploads the artifact, but does not publish to TestPyPI or PyPI
+(so it never consumes a version number). The full TestPyPI publish path is
+exercised only on a real `v*` tag; a durable `.dev`-version dry run is tracked
+in issue #14.
+
+Remember that TestPyPI is not durable storage: re-uploading the same version
+fails, so never publish the same version twice.
